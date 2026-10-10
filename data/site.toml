@@ -16,17 +16,17 @@ calendlyUrl = "https://calendly.com/austin-vl-cm/30min?background_color=f7f3ea&t
   body = "VL Capital Management is a specialist liquidity provider. When platforms freeze withdrawals or enter insolvency, we buy creditor claims at a fair, transparent price — giving claimants immediate capital instead of a multi-year wait. We also provide working-capital and bridge liquidity to businesses, underwriting the risk so you can move fast."
 
 [[stats]]
-  value = "$300M+"
-  label = "Claims acquired"
+  value = "Fair"
+  label = "Claim valuations"
 [[stats]]
-  value = "15+"
-  label = "Distressed estates covered"
+  value = "Clear"
+  label = "Transparent process"
 [[stats]]
-  value = "48 hrs"
-  label = "Typical quote turnaround"
+  value = "Private"
+  label = "Confidential service"
 [[stats]]
-  value = "2,500+"
-  label = "Creditors served"
+  value = "Flexible"
+  label = "Liquidity solutions"
 
 [[solutions]]
   icon = "💧"
