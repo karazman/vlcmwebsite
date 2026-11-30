@@ -1,0 +1,34 @@
+{{/* World map of case locations. Data: lat/lng/location/status in content/cases/*.md */}}
+{{ $cases := where (where site.RegularPages "Section" "cases") "Params.lat" "!=" nil }}
+{{ $cases = sort $cases "Params.year" "desc" }}
+<section class="world-map-section">
+    <div class="container">
+        <div class="section-head reveal">
+            <p class="eyebrow">Global footprint</p>
+            <h2>Where creditors need liquidity</h2>
+            <p class="section-sub">From exchange collapses in Asia to Chapter 11 cases in the United States, we work across
+                jurisdictions. Hover a marker to open the case.</p>
+        </div>
+        <div class="world-map reveal">
+            {{ partial "world-dots.svg.html" . }}
+            {{ range $i, $c := $cases }}
+            {{ $x := mul (div (add (float $c.Params.lng) 170.0) 360.0) 100.0 }}
+            {{ $y := mul (div (sub 75.0 (float $c.Params.lat)) 131.0) 100.0 }}
+            <a class="map-marker map-marker--{{ $c.Params.statusTone | default `ongoing` }}{{ if gt $x 70.0 }} map-marker--left{{ end }}"
+                href="{{ $c.RelPermalink }}" style="left: {{ $x }}%; top: {{ $y }}%; --delay: {{ mul $i 0.35 }}s">
+                <span class="map-pin" aria-hidden="true"></span>
+                <span class="map-tip">
+                    <strong>{{ $c.Title }}</strong>
+                    <span>{{ $c.Params.location }}</span>
+                    <em>{{ $c.Params.status }}</em>
+                </span>
+            </a>
+            {{ end }}
+        </div>
+        <ul class="map-legend reveal">
+            {{ range $cases }}
+            <li><a href="{{ .RelPermalink }}"><span class="map-legend-dot map-legend-dot--{{ .Params.statusTone | default `ongoing` }}"></span>{{ .Title }} <small>{{ .Params.location }}</small></a></li>
+            {{ end }}
+        </ul>
+    </div>
+</section>

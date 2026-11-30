@@ -6,6 +6,12 @@ summary: "We are helping Coldcard victims by collecting structured incident repo
 result: "Coldcard victim intake and support launched"
 eyebrow: "Active engagement"
 lead: "Supporting Coldcard victims with a confidential intake process and coordinated incident review."
+location: "Toronto, Canada"
+lat: 43.65
+lng: -79.38
+jurisdiction: "Independent intake"
+status: "Intake open"
+statusTone: "active"
 ---
 
 ## Background

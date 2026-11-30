@@ -6,6 +6,12 @@ summary: "For importers with stalled IEEPA tariff refunds, we provide immediate 
 result: "Capital unlocked from delayed refund claims"
 eyebrow: "Active engagement"
 lead: "Helping importers convert delayed IEEPA tariff refund claims into immediate capital or a fully funded recovery pathway."
+location: "New York, USA"
+lat: 40.71
+lng: -74.0
+jurisdiction: "U.S. Court of International Trade"
+status: "Active engagement"
+statusTone: "active"
 ---
 
 ## Background

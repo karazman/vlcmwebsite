@@ -8,9 +8,9 @@
                 now.</p>
         </div>
         <div class="card-grid">
-            {{ range $d.solutions }}
+            {{ range $i, $s := $d.solutions }}
             <article class="solution-card reveal">
-                <div class="solution-icon" aria-hidden="true">{{ .icon }}</div>
+                <div class="solution-icon" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</div>
                 <h3>{{ .title }}</h3>
                 <p>{{ .body }}</p>
             </article>

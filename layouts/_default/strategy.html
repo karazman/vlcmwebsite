@@ -1,7 +1,70 @@
 {{ define "main" }}
 {{ partial "page-header.html" . }}
-{{ partial "sections/approach.html" . }}
+{{ partial "sections/approach.html" (dict "dark" true) }}
+
+{{ with .Params.details }}
+<section class="process-detail">
+    <div class="container">
+        <div class="section-head reveal">
+            <p class="eyebrow">{{ .eyebrow }}</p>
+            <h2>{{ .heading }}</h2>
+            <p class="section-sub">{{ .sub }}</p>
+        </div>
+        <ol class="process-timeline">
+            {{ range $step := .steps }}
+            <li class="process-row reveal">
+                <div class="process-marker">
+                    <span class="process-num">{{ $step.num }}</span>
+                </div>
+                <div class="process-main">
+                    <p class="process-timing">{{ $step.timing }}</p>
+                    <h3>{{ $step.title }}</h3>
+                    <p>{{ $step.body }}</p>
+                </div>
+                {{ if $step.list }}
+                <div class="process-aside">
+                    <p class="process-aside-title">{{ $step.listTitle }}</p>
+                    <ul class="process-list process-list--{{ $step.listStyle | default `checks` }}">
+                        {{ range $step.list }}<li>{{ . }}</li>{{ end }}
+                    </ul>
+                </div>
+                {{ end }}
+            </li>
+            {{ end }}
+        </ol>
+    </div>
+</section>
+{{ end }}
+
 {{ partial "sections/solutions.html" . }}
+
+{{ with .Params.compare }}
+<section class="compare">
+    <div class="container">
+        <div class="section-head reveal">
+            <p class="eyebrow">{{ .eyebrow }}</p>
+            <h2>{{ .heading }}</h2>
+            <p class="section-sub">{{ .sub }}</p>
+        </div>
+        <div class="compare-grid">
+            <div class="compare-card compare-card--sell reveal">
+                <p class="compare-label">Option A</p>
+                <h3>{{ .sell.title }}</h3>
+                <ul>{{ range .sell.points }}<li>{{ . }}</li>{{ end }}</ul>
+                <a class="btn btn-light" href="{{ `/contact/` | relURL }}">Get a free quote →</a>
+            </div>
+            <div class="compare-vs" aria-hidden="true">or</div>
+            <div class="compare-card compare-card--hold reveal">
+                <p class="compare-label">Option B</p>
+                <h3>{{ .hold.title }}</h3>
+                <ul>{{ range .hold.points }}<li>{{ . }}</li>{{ end }}</ul>
+            </div>
+        </div>
+        <p class="compare-note reveal">{{ .note }}</p>
+    </div>
+</section>
+{{ end }}
+
 {{ if .Content }}
 <section class="prose-section">
     <div class="container prose">{{ .Content }}</div>

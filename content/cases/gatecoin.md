@@ -6,6 +6,12 @@ summary: "Following the Gatecoin liquidation process, we offered creditors an op
 result: "Upfront liquidity option for creditors"
 eyebrow: "Case study"
 lead: "Helping Gatecoin creditors convert delayed insolvency recoveries into immediate working capital."
+location: "Hong Kong"
+lat: 22.32
+lng: 114.17
+jurisdiction: "Hong Kong"
+status: "Liquidation"
+statusTone: "ongoing"
 ---
 
 ## Background
