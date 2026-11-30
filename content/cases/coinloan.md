@@ -6,6 +6,12 @@ summary: "Amid CoinLoan's restructuring, we offered creditors a path to immediat
 result: "Immediate liquidity to creditors"
 eyebrow: "Case study"
 lead: "Reducing uncertainty for CoinLoan creditors by accelerating their access to capital."
+location: "Tallinn, Estonia"
+lat: 59.44
+lng: 24.75
+jurisdiction: "Estonia"
+status: "Restructuring"
+statusTone: "ongoing"
 ---
 
 ## Background

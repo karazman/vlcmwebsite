@@ -18,4 +18,10 @@ seoKeywords:
 summary: "Poolin's Chapter 11 leaves IOU token holders facing a long liquidation — we purchase allowed and scheduled Poolin claims for cash upfront."
 result: "Cash upfront for IOU claim holders"
 description: "持有 Poolin IOU 代币或破产债权？VL Capital 收购 Poolin Technology Pte. Ltd. 第 11 章（26-18325-EJO）已获认可及表列债权，并提供保密现金报价。"
+location: "Singapore"
+lat: 1.35
+lng: 103.82
+jurisdiction: "U.S. Chapter 11 (D.N.J.)"
+status: "Chapter 11 filed"
+statusTone: "ongoing"
 ---

@@ -11,10 +11,13 @@
             <ul class="nav-list">
                 {{ $current := .RelPermalink }}
                 {{ range site.Menus.main }}
+                {{ if ne .Name "Contact" }}
                 {{ $url := .URL | relLangURL }}
                 {{ $active := or (eq $current $url) (and (ne $url (`/` | relLangURL)) (hasPrefix $current $url)) }}
                 <li><a href="{{ .URL }}" {{ if $active }} class="active" {{ end }}>{{ .Name }}</a></li>
                 {{ end }}
+                {{ end }}
+                <li><a class="nav-cta" href="{{ `/contact/` | relURL }}">Get a quote</a></li>
             </ul>
         </nav>
     </div>

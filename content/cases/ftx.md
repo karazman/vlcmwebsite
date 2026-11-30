@@ -6,6 +6,12 @@ summary: "Following the collapse of FTX, we provided immediate liquidity to cred
 result: "Liquidity provided to creditors"
 eyebrow: "Case study"
 lead: "Providing creditors of the FTX estate with immediate liquidity, without the wait of a multi-year bankruptcy."
+location: "Nassau, Bahamas"
+lat: 25.05
+lng: -77.35
+jurisdiction: "U.S. Chapter 11 (D. Del.)"
+status: "Distributions ongoing"
+statusTone: "distributing"
 ---
 
 ## Background

@@ -6,6 +6,12 @@ summary: "When Haru Invest suspended withdrawals, we purchased creditor claims a
 result: "Upfront recovery for investors"
 eyebrow: "Case study"
 lead: "Giving Haru Invest creditors an upfront recovery option amid prolonged legal proceedings."
+location: "Seoul, South Korea"
+lat: 37.57
+lng: 126.98
+jurisdiction: "South Korea"
+status: "Legal proceedings"
+statusTone: "ongoing"
 ---
 
 ## Background

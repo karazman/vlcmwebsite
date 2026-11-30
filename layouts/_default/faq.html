@@ -1,0 +1,39 @@
+{{ define "main" }}
+{{ partial "page-header.html" . }}
+<section class="faq">
+    <div class="container faq-grid">
+        <nav class="faq-nav" aria-label="FAQ topics">
+            <p class="faq-nav-title">Topics</p>
+            <ul>
+                {{ range $i, $g := .Params.groups }}
+                <li><a href="#{{ $g.title | anchorize }}">{{ $g.title }}</a></li>
+                {{ end }}
+            </ul>
+            <a class="btn btn-primary" href="{{ `/contact/` | relURL }}">Ask us directly →</a>
+        </nav>
+        <div class="faq-groups">
+            {{ range .Params.groups }}
+            <div class="faq-group reveal" id="{{ .title | anchorize }}">
+                <h2>{{ .title }}</h2>
+                <div class="faq-list">
+                    {{ range .items }}
+                    <details>
+                        <summary>{{ .q }}</summary>
+                        <p>{{ .a }}</p>
+                    </details>
+                    {{ end }}
+                </div>
+            </div>
+            {{ end }}
+        </div>
+    </div>
+</section>
+{{ $entities := slice }}
+{{ range .Params.groups }}
+{{ range .items }}
+{{ $entities = $entities | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a)) }}
+{{ end }}
+{{ end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $entities | jsonify | safeJS }}</script>
+{{ partial "sections/contact.html" . }}
+{{ end }}

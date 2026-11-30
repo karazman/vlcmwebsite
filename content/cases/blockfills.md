@@ -6,6 +6,12 @@ summary: "We gave Blockfills creditors a clear path to upfront liquidity while t
 result: "Upfront liquidity option for creditors"
 eyebrow: "Case study"
 lead: "Helping Blockfills creditors turn a delayed recovery into immediate, usable capital."
+location: "Chicago, USA"
+lat: 41.88
+lng: -87.63
+jurisdiction: "United States"
+status: "Proceedings ongoing"
+statusTone: "ongoing"
 ---
 
 ## Background

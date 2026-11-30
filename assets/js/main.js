@@ -283,3 +283,56 @@ document.querySelectorAll('[data-lang-root]').forEach((langRoot) => {
         });
     });
 });
+
+// Live market ticker (crypto prices via CoinGecko public API).
+// Stays hidden if the API is unreachable, so no stale or made-up numbers are ever shown.
+const marketTicker = document.querySelector('[data-market-ticker]');
+if (marketTicker) {
+    const track = marketTicker.querySelector('.market-ticker-track');
+    const coins = [
+        ['bitcoin', 'BTC'],
+        ['ethereum', 'ETH'],
+        ['solana', 'SOL'],
+        ['ripple', 'XRP'],
+        ['binancecoin', 'BNB'],
+        ['tron', 'TRX'],
+        ['cardano', 'ADA'],
+        ['dogecoin', 'DOGE'],
+    ];
+    const url = 'https://api.coingecko.com/api/v3/simple/price?vs_currencies=usd&include_24hr_change=true&ids='
+        + coins.map(([id]) => id).join(',');
+
+    const formatPrice = (value) => {
+        const digits = value >= 1000 ? 0 : value >= 1 ? 2 : 4;
+        return '$' + value.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    };
+
+    const renderTicker = (data) => {
+        const items = coins
+            .filter(([id]) => data[id] && typeof data[id].usd === 'number')
+            .map(([id, symbol]) => {
+                const { usd, usd_24h_change: change = 0 } = data[id];
+                const dir = change >= 0 ? 'up' : 'down';
+                const arrow = change >= 0 ? '▲' : '▼';
+                return `<span class="market-item"><strong>${symbol}</strong> ${formatPrice(usd)} <em class="is-${dir}">${arrow} ${Math.abs(change).toFixed(2)}%</em></span>`;
+            });
+        if (!items.length) return false;
+        const group = `<div class="market-ticker-group">${items.join('')}</div>`;
+        // Two identical groups make the CSS loop seamless.
+        track.innerHTML = group + group.replace('class="market-ticker-group"', 'class="market-ticker-group" aria-hidden="true"');
+        return true;
+    };
+
+    const loadTicker = async () => {
+        try {
+            const response = await fetch(url, { headers: { Accept: 'application/json' } });
+            if (!response.ok) throw new Error(`Ticker request failed (${response.status})`);
+            if (renderTicker(await response.json())) marketTicker.hidden = false;
+        } catch (error) {
+            console.warn('Market ticker unavailable:', error);
+        }
+    };
+
+    loadTicker();
+    setInterval(loadTicker, 60000);
+}

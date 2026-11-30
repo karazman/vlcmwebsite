@@ -19,6 +19,10 @@ disableKinds = ["taxonomy", "term"]
 
 [menu]
   [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 10
+  [[menu.main]]
     name = "How It Works"
     url = "/strategy/"
     weight = 20
@@ -30,6 +34,10 @@ disableKinds = ["taxonomy", "term"]
     name = "Insights"
     url = "/insights/"
     weight = 40
+  [[menu.main]]
+    name = "FAQ"
+    url = "/faq/"
+    weight = 45
   [[menu.main]]
     name = "Contact"
     url = "/contact/"
