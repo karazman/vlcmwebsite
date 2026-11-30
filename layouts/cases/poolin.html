@@ -282,11 +282,12 @@
                     <p class="claim-private-note"><strong>{{ $lang.phoneLabel }}</strong> <a
                             href="tel:{{ site.Params.phone }}">{{ site.Params.phone }}</a></p>
                 </div>
-                <form class="claim-form reveal" data-endpoint="https://formsubmit.co/ajax/{{ site.Params.email }}"
+                <form class="claim-form reveal" data-endpoint="https://api.web3forms.com/submit"
                     data-subject="New Poolin claim enquiry - VL Capital Management"
                     data-msg-sending="{{ $lang.msgSending }}" data-msg-success="{{ $lang.msgSuccess }}"
                     data-msg-error="{{ $lang.msgError }}" method="post"
-                    action="https://formsubmit.co/{{ site.Params.email }}">
+                    action="https://api.web3forms.com/submit">
+                    {{ partial "web3forms-fields.html" . }}
                     <h3>{{ $lang.formHeading }}</h3>
                     <input type="hidden" name="case" value="Poolin Technology Pte. Ltd. (26-18325-EJO)">
                     <div class="claim-form-grid">

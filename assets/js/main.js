@@ -157,9 +157,12 @@ document.querySelectorAll('form[data-endpoint]').forEach((ajaxForm) => {
         const endpoint = ajaxForm.getAttribute('data-endpoint');
         const subject = ajaxForm.getAttribute('data-subject') || 'New quote request - VL Capital Management';
         const formData = new FormData(ajaxForm);
-        formData.set('_subject', subject);
-        formData.set('_captcha', 'false');
+        formData.set('subject', subject);
         const payload = Object.fromEntries(formData.entries());
+        payload.botcheck = ajaxForm.querySelector('[name="botcheck"]')?.checked || false;
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 20000);
 
         try {
             const response = await fetch(endpoint, {
@@ -169,6 +172,7 @@ document.querySelectorAll('form[data-endpoint]').forEach((ajaxForm) => {
                     Accept: 'application/json',
                 },
                 body: JSON.stringify(payload),
+                signal: controller.signal,
             });
             const result = await response.json();
 
@@ -187,6 +191,8 @@ document.querySelectorAll('form[data-endpoint]').forEach((ajaxForm) => {
                 formNote.classList.add('is-error');
                 formNote.textContent = errorMessage;
             }
+        } finally {
+            clearTimeout(timeoutId);
         }
     });
 });

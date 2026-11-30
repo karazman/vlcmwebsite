@@ -15,8 +15,9 @@
                 </li>
             </ul>
         </div>
-        <form class="cta-form reveal" data-endpoint="https://formsubmit.co/ajax/{{ site.Params.email }}" method="post"
-            action="https://formsubmit.co/{{ site.Params.email }}">
+        <form class="cta-form reveal" data-endpoint="https://api.web3forms.com/submit" method="post"
+            action="https://api.web3forms.com/submit">
+            {{ partial "web3forms-fields.html" . }}
             <div class="field">
                 <label for="name">Full name</label>
                 <input id="name" name="name" type="text" placeholder="Jane Doe" required>

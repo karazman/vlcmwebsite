@@ -134,7 +134,8 @@
             <p class="claim-private-note"><strong>Private intake:</strong> Your submission is sent directly to our team and is not displayed publicly.</p>
             <p class="claim-private-note">Prefer email? <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
         </div>
-        <form class="claim-form reveal" data-endpoint="https://formsubmit.co/ajax/{{ site.Params.email }}" data-subject="New Coldcard incident report - VL Capital Management" method="post" action="https://formsubmit.co/{{ site.Params.email }}">
+        <form class="claim-form reveal" data-endpoint="https://api.web3forms.com/submit" data-subject="New Coldcard incident report - VL Capital Management" method="post" action="https://api.web3forms.com/submit">
+            {{ partial "web3forms-fields.html" . }}
             <h3>Incident report</h3>
             <div class="claim-form-grid">
                 <div class="field">
