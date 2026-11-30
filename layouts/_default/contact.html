@@ -1,9 +1,80 @@
 {{ define "main" }}
 {{ partial "page-header.html" . }}
-{{ if .Content }}
-<section class="prose-section">
-    <div class="container prose">{{ .Content }}</div>
+
+<section class="contact-page">
+    <div class="container contact-layout">
+        <form class="cta-form contact-form reveal" data-endpoint="https://api.web3forms.com/submit" method="post"
+            action="https://api.web3forms.com/submit">
+            {{ partial "web3forms-fields.html" . }}
+            <h2 class="contact-form-title">Request a quote</h2>
+            <div class="field-row">
+                <div class="field">
+                    <label for="name">Full name</label>
+                    <input id="name" name="name" type="text" placeholder="Jane Doe" autocomplete="name" required>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="jane@company.com" autocomplete="email" required>
+                </div>
+            </div>
+            <div class="field">
+                <label for="interest">Enquiry type</label>
+                <select id="interest" name="interest">
+                    <option>Creditor claim — FTX</option>
+                    <option>Creditor claim — Haru Invest</option>
+                    <option>Creditor claim — CoinLoan</option>
+                    <option>Creditor claim — Gatecoin</option>
+                    <option>Creditor claim — Blockfills</option>
+                    <option>Creditor claim — Poolin</option>
+                    <option>Creditor claim — Other</option>
+                    <option>Business liquidity / funding</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="message">Claim details</label>
+                <textarea id="message" name="message" rows="4"
+                    placeholder="Platform, approximate claim amount, and any documentation"></textarea>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Request a quote</button>
+            <p class="form-note" aria-live="polite">We reply within 48 hours. Your details stay confidential.</p>
+        </form>
+
+        <aside class="contact-aside reveal">
+            <div class="contact-block">
+                <p class="eyebrow">Direct</p>
+                <ul class="contact-direct">
+                    <li><span>Email</span><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></li>
+                    <li><span>Phone</span><a href="tel:{{ site.Params.phone }}">{{ site.Params.phone }}</a></li>
+                    <li><span>Call</span><a href="#book-call">Book a 30-minute call</a></li>
+                </ul>
+            </div>
+
+            {{ with .Params.steps }}
+            <div class="contact-block">
+                <p class="eyebrow">What happens next</p>
+                <ol class="contact-steps">
+                    {{ range . }}
+                    <li><strong>{{ .title }}</strong> {{ .text }}</li>
+                    {{ end }}
+                </ol>
+            </div>
+            {{ end }}
+
+            <p class="contact-safety">We will never ask for passwords, private keys or seed phrases.</p>
+        </aside>
+    </div>
 </section>
-{{ end }}
-{{ partial "sections/contact.html" . }}
+
+<section class="contact-booking" id="book-call">
+    <div class="container">
+        <div class="contact-booking-head reveal">
+            <p class="eyebrow">Prefer to talk first?</p>
+            <h2>Book a 30-minute call</h2>
+        </div>
+        <div class="contact-booking-frame">
+            <div class="calendly-inline-widget" data-url="{{ .Site.Data.site.calendlyUrl }}"
+                aria-label="Schedule a 30-minute call"></div>
+        </div>
+    </div>
+</section>
 {{ end }}

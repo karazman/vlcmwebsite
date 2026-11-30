@@ -3493,3 +3493,160 @@ section {
         animation: none;
     }
 }
+
+/* ---------- Contact page ---------- */
+.contact-page {
+    padding: 5rem 0;
+    background: var(--bg);
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 4.5rem;
+    align-items: start;
+}
+
+.contact-form {
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+}
+
+.contact-form-title {
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.contact-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    padding-top: .5rem;
+}
+
+.contact-block .eyebrow {
+    margin-bottom: 1rem;
+}
+
+.contact-direct,
+.contact-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+}
+
+.contact-direct li {
+    display: grid;
+    grid-template-columns: 70px minmax(0, 1fr);
+    gap: 1rem;
+    align-items: baseline;
+    padding: .85rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.contact-direct span {
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.contact-direct a {
+    color: var(--ink);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    transition: color .2s;
+}
+
+.contact-direct a:hover {
+    color: var(--brass);
+}
+
+.contact-steps {
+    counter-reset: step;
+}
+
+.contact-steps li {
+    counter-increment: step;
+    position: relative;
+    padding: .85rem 0 .85rem 2.25rem;
+    border-bottom: 1px solid var(--line);
+    font-size: .95rem;
+    color: var(--muted);
+}
+
+.contact-steps li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: .95rem;
+    font-family: var(--serif);
+    font-size: .9rem;
+    color: var(--brass);
+}
+
+.contact-steps strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.contact-safety {
+    margin: 0;
+    padding-left: 1rem;
+    border-left: 2px solid var(--brass);
+    font-size: .88rem;
+    color: var(--muted);
+}
+
+.contact-booking {
+    padding: 5rem 0 6rem;
+    background: var(--bg-2);
+}
+
+.contact-booking-head {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.contact-booking-head h2 {
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+
+.contact-booking-frame {
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    overflow: hidden;
+}
+
+.contact-booking-frame .calendly-inline-widget {
+    height: 700px;
+}
+
+@media (max-width: 980px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+}
+
+@media (max-width: 620px) {
+    .contact-page,
+    .contact-booking {
+        padding: 3.5rem 0;
+    }
+
+    .field-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
